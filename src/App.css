@@ -1,0 +1,306 @@
+:root {
+  --content-max: 1200px;
+  --accent: #0d6efd;
+  --muted: #6c757d;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(180deg, #0f1724 0%, #071129 60%);
+  color: #e6eef8;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* full width wrapper, center content */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* allow children to stretch full width (was centering content) */
+  align-items: stretch;
+  padding: 0;
+}
+
+/* Make content full width (use entire screen) */
+.content {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 18px;
+  padding-right: 18px;
+  box-sizing: border-box;
+}
+
+/* header */
+.site-header {
+  width: 100%;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.site-header .brand {
+  margin: 0;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.site-header button,
+.site-header .btn {
+  margin-left: 8px;
+}
+
+/* cards / products */
+.tech-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.tech-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.72);
+}
+
+/* Product text visibility on dark background */
+.product-title{
+  color: #ffffff; /* brighter */
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.card .text-muted {
+  color: rgba(255,255,255,0.72); /* lighter muted */
+}
+
+/* price / meta */
+.tech-card .card-body p.mb-3, .tech-card .card-body .price {
+  color: #e6f3ff;
+  font-weight: 600;
+}
+
+/* ensure cards stretch across the width on large screens */
+.row > .col-sm-6, .row > .col-md-4, .row > .col-lg-3 {
+  display: flex;
+}
+.row > .col-sm-6 > .tech-card, .row > .col-md-4 > .tech-card, .row > .col-lg-3 > .tech-card {
+  flex: 1 1 auto;
+}
+
+/* small visual tweaks */
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  background: #081019;
+}
+
+/* footer */
+footer {
+  color: rgba(230, 238, 248, 0.72);
+  padding: 32px 0;
+}
+
+/* responsive tweaks */
+@media (max-width: 992px) {
+  .card-img-top { height: 160px; }
+}
+@media (max-width: 576px) {
+  .card-img-top { height: 140px; }
+  .content { padding-left: 12px; padding-right: 12px; }
+  .site-header { padding: 12px 0; }
+}
+
+/* Auth / Login styles */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 0;
+}
+
+.auth-card {
+  width: 920px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Payment page polish */
+.payment-tiles .btn {
+  transition: all .18s ease;
+  border-radius: 8px;
+}
+.payment-tiles .btn.active, .payment-tiles .btn:focus {
+  background: linear-gradient(90deg,var(--accent),#0069f2);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+}
+.secure-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.03);
+  padding: 6px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #dff3ff;
+  font-size: 0.9rem;
+}
+.brand-logos svg { height: 20px; margin-right: 8px; opacity: 0.95; }
+.payment-form .input-icon { position: relative; }
+.payment-form .input-icon i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(0,0,0,0.55);
+}
+.payment-form .input-icon .form-control { padding-left: 38px; }
+
+/* simple modal for confirm */
+.confirm-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1050;
+}
+.confirm-modal { background: #0b1220; border-radius: 10px; padding: 20px; width: 420px; border: 1px solid rgba(255,255,255,0.04); color: #eaf6ff; }
+.confirm-modal .btn + .btn { margin-left: 8px; }
+
+.auth-image-col {
+  background: linear-gradient(180deg,#071029 40%, #0f2540 100%);
+  color: #e6f3ff;
+  padding: 28px;
+}
+
+.auth-image-brand h2 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.auth-image-brand p {
+  margin-top: 8px;
+  color: rgba(230,238,248,0.8);
+}
+
+/* form column */
+.auth-form-col {
+  background: transparent;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* inputs & buttons */
+.form-control-lg {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+}
+.form-control-lg::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+.btn-primary {
+  background: linear-gradient(90deg,#0d6efd,#0069f2);
+  border: none;
+}
+.btn-warning {
+  background: linear-gradient(90deg,#f59f00,#f97316);
+  border: none;
+}
+
+/* small screens */
+@media (max-width: 768px) {
+  .auth-card { width: 100%; border-radius: 8px; }
+  .auth-image-col { display: none; }
+  .auth-form-col { padding: 16px; }
+  .content { padding-left: 12px; padding-right: 12px; }
+}
+
+/* ensure content uses full width already set earlier */
+/* make tables readable on dark background and scrollable horizontally */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* cart-page: make cart area use the full available width */
+.cart-page {
+  width: 100%;
+  padding-left: 18px;
+  padding-right: 18px;
+  box-sizing: border-box;
+}
+.cart-page .table-responsive {
+  width: 100%;
+}
+.cart-page .table {
+  width: 100%;
+  table-layout: auto;
+}
+
+/* table colors for dark theme */
+.table {
+  /* keep background subtle but make text more readable */
+  color: #eaf6ff; /* brighter default for table content */
+}
+.table th {
+  color: rgba(234,246,255,0.95);
+  background: rgba(255,255,255,0.02);
+  vertical-align: middle;
+}
+.table td {
+  color: #ffffff;
+}
+
+.table td:nth-child(3), /* Price column */
+.table td:nth-child(4)  /* Subtotal column */ {
+  text-align: right;
+  color: #ffffff;
+}
+
+/* Quantity column center */
+.table td:nth-child(2) {
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Footer totals should stand out */
+.table tfoot td, .table tfoot .fw-bold {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+/* Make product metadata (category) more legible */
+.small.text-muted {
+  color: rgba(255,255,255,0.72) !important;
+}
+
+/* ensure action buttons remain visible */
+.table .btn {
+  color: #fff;
+}
+
+/* cart thumbnail */
+.cart-item-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: #071024;
+}
+
+/* small spacing tweak on narrow screens */
+@media (max-width: 576px) {
+  .cart-item-thumb { width: 56px; height: 44px; }
+}
